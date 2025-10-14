@@ -178,7 +178,7 @@ namespace MardanovaAvtoservis
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            Manager.MainFrame.Navigate(new AddEditPage());
+            Manager.MainFrame.Navigate(new AddEditPage(null));
         }
 
         private void ComboType_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -246,5 +246,27 @@ namespace MardanovaAvtoservis
         {
             ChangePage(0, Convert.ToInt32(PageListBox.SelectedItem.ToString())-1);
         }
+
+        private void AddButton_Click(object sender, RoutedEventArgs e)
+        {
+            //открыть окно редактирования/добавления услуг
+            Manager.MainFrame.Navigate(new AddEditPage(null));
+        }
+
+        private void EditButton_Click(object sender, RoutedEventArgs e)
+        {
+            Manager.MainFrame.Navigate(new AddEditPage((sender as Button).DataContext as Service));
+        }
+
+        private void Page_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (Visibility == Visibility.Visible)
+            {
+                МардановаАвтосервисEntities.GetContext().ChangeTracker.Entries().ToList().ForEach(p => p.Reload());
+            }
+        }
+
+
+
     }
 }
