@@ -15,16 +15,14 @@ namespace MardanovaAvtoservis
     
     public partial class МардановаАвтосервисEntities : DbContext
     {
-        //добавлено
         private static МардановаАвтосервисEntities _context;
 
         public static МардановаАвтосервисEntities GetContext()
         {
-            if (_context == null)
+            if (_context ==  null)
                 _context = new МардановаАвтосервисEntities();
             return _context;
         }
-       //добавлено
 
         public МардановаАвтосервисEntities()
             : base("name=МардановаАвтосервисEntities")

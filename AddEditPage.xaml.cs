@@ -45,7 +45,7 @@ namespace MardanovaAvtoservis
             if (_currentServise.DiscountIt < 0 && _currentServise.DiscountIt >= 100)
                 errors.AppendLine("Укажите скидку");
 
-            if (string.IsNullOrWhiteSpace(_currentServise.DurationInSeconds))
+            if (_currentServise.DurationInSeconds == 0)
                 errors.AppendLine("Укажите длительность услуги");
             if (errors.Length > 0)
             {
